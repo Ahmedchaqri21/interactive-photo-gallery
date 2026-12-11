@@ -982,6 +982,11 @@ main {
   margin-bottom: 15px;
 }
 
+.project-img:focus-visible {
+  outline: 3px solid var(--orange-yellow-crayola);
+  outline-offset: 4px;
+}
+
 .project-img::before {
   content: "";
   position: absolute;

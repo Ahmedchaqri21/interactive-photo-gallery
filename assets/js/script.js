@@ -7,7 +7,7 @@ const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
 
 // project gallery preview
 const galleryPreview = document.getElementById("image");
-const galleryImages = document.querySelectorAll(".project-img img");
+const galleryFigures = document.querySelectorAll(".project-img");
 
 function upDate(previewPic) {
   galleryPreview.textContent = previewPic.alt;
@@ -19,13 +19,36 @@ function undo() {
   galleryPreview.style.backgroundImage = "";
 }
 
-galleryImages.forEach(function (previewPic) {
-  previewPic.addEventListener("mouseenter", function () {
-    upDate(previewPic);
+function addTabIndex() {
+  console.log("Adding keyboard focus to gallery images");
+
+  for (let i = 0; i < galleryFigures.length; i++) {
+    galleryFigures[i].setAttribute("tabindex", "0");
+  }
+}
+
+galleryFigures.forEach(function (figure) {
+  const previewPic = figure.querySelector("img");
+
+  figure.addEventListener("mouseover", function (event) {
+    if (!figure.contains(event.relatedTarget)) {
+      upDate(previewPic);
+    }
   });
 
-  previewPic.addEventListener("mouseleave", undo);
+  figure.addEventListener("mouseout", function (event) {
+    if (!figure.contains(event.relatedTarget)) {
+      undo();
+    }
+  });
+
+  figure.addEventListener("focus", function () {
+    upDate(previewPic);
+  });
+  figure.addEventListener("blur", undo);
 });
+
+window.addEventListener("load", addTabIndex);
 
 
 
