@@ -5,6 +5,28 @@
 // element toggle function
 const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
 
+// project gallery preview
+const galleryPreview = document.getElementById("image");
+const galleryImages = document.querySelectorAll(".project-img img");
+
+function upDate(previewPic) {
+  galleryPreview.textContent = previewPic.alt;
+  galleryPreview.style.backgroundImage = `url("${previewPic.src}")`;
+}
+
+function undo() {
+  galleryPreview.textContent = "Hover over an image below to display here";
+  galleryPreview.style.backgroundImage = "";
+}
+
+galleryImages.forEach(function (previewPic) {
+  previewPic.addEventListener("mouseenter", function () {
+    upDate(previewPic);
+  });
+
+  previewPic.addEventListener("mouseleave", undo);
+});
+
 
 
 // sidebar variables
